@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Growth - Turn Your Profile Influential</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #009d5a;
+            --dark-blue: #024;
+            --light-bg: #f2f4f6;
+            --light-gray: #43474e;
+            --border-color: #c4c6cf;
+            --success-green: #7afbac;
+            --text-dark: #191c1e;
+            --input-placeholder: #6b7280;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #191c1e;
+            line-height: 1.6;
+            background: white;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: white;
+            padding: 128px 24px;
+            margin-top: 96px;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 31px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--success-green);
+            padding: 4px 12px;
+            border-radius: 9999px;
+            width: fit-content;
+        }
+
+        .hero-badge svg {
+            width: 15px;
+            height: 9px;
+        }
+
+        .hero-badge-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #00522d;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--dark-blue);
+            line-height: 1.2;
+            letter-spacing: -0.96px;
+            max-width: 576px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--light-gray);
+            max-width: 512px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #008249;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 157, 90, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--dark-blue);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #001a33;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image-wrapper {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1px;
+            overflow: hidden;
+            box-shadow: 0px 20px 25px -5px rgba(0,0,0,0.1), 0px 8px 10px -6px rgba(0,0,0,0.1);
+        }
+
+        .hero-image img {
+            width: 100%;
+            display: block;
+        }
+
+        .hero-image-footer {
+            border-top: 1px solid var(--border-color);
+            padding: 25px 24px;
+            background: white;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 9999px;
+            background: #d4e3ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .user-info-skeleton {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .skeleton {
+            background: linear-gradient(90deg, #eceef0, #f2f4f6, #eceef0);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 4px;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-line1 {
+            height: 16px;
+            width: 128px;
+        }
+
+        .skeleton-line2 {
+            height: 12px;
+            width: 192px;
+        }
+
+        .engagement-badge {
+            background: rgba(0, 157, 90, 0.1);
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-green);
+            white-space: nowrap;
+        }
+
+        /* ===== ACHIEVEMENTS SECTION ===== */
+        .achievements {
+            padding: 79px 24px 80px;
+            background: white;
+        }
+
+        .achievements-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--dark-blue);
+            letter-spacing: -0.36px;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--light-gray);
+            max-width: 672px;
+            margin: 0 auto;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 33px;
+            box-shadow: 0px 1px 1px rgba(0,0,0,0.05);
+        }
+
+        .card-icon {
+            width: 28px;
+            height: 28px;
+            margin-bottom: 8px;
+        }
+
+        .card-icon img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark-blue);
+            margin: 8px 0 16px 0;
+        }
+
+        .card p {
+            font-size: 16px;
+            color: var(--light-gray);
+            line-height: 1.5;
+        }
+
+        .card.col-8 {
+            grid-column: span 8;
+        }
+
+        .card.col-4 {
+            grid-column: span 4;
+        }
+
+        .card.col-12 {
+            grid-column: span 12;
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .card.col-12 .card-content {
+            flex: 1;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 102px;
+            padding-left: 51px;
+            padding-right: 51px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .stat-number.green {
+            color: var(--primary-green);
+        }
+
+        .stat-number.blue {
+            color: #006398;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #191c1e;
+            margin-top: 8px;
+        }
+
+        /* ===== TESTIMONIALS SECTION ===== */
+        .testimonials {
+            background: var(--light-bg);
+            padding: 79px 24px 80px;
+        }
+
+        .testimonials-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0px 1px 1px rgba(0,0,0,0.05);
+        }
+
+        .rating {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+
+        .star {
+            width: 12px;
+            height: 12px;
+        }
+
+        .quote {
+            font-size: 16px;
+            color: #191c1e;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .author-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #191c1e;
+            margin-bottom: 8px;
+        }
+
+        .author-role {
+            font-size: 14px;
+            color: var(--light-gray);
+        }
+
+        /* ===== AUDIT OFFER SECTION ===== */
+        .audit-offer {
+            background: var(--dark-blue);
+            padding: 79px 24px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .audit-offer::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at right, rgba(107, 189, 255, 0.1) 0%, transparent 70%);
+            filter: blur(32px);
+            pointer-events: none;
+        }
+
+        .audit-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .audit-header h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -0.36px;
+            margin-bottom: 24px;
+        }
+
+        .offer-box {
+            background: var(--primary-green);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 34px 50px;
+            max-width: 480px;
+            margin: 0 auto;
+            box-shadow: 0px 25px 50px -12px rgba(0,0,0,0.25);
+            position: relative;
+        }
+
+        .offer-subtitle {
+            font-size: 18px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 16px;
+        }
+
+        .offer-price {
+            font-size: 64px;
+            font-weight: 400;
+            color: white;
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        .offer-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+            text-align: left;
+            padding-top: 8px;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .benefit-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .benefit-text {
+            font-size: 16px;
+            color: white;
+        }
+
+        .btn-audit {
+            width: 100%;
+            background: white;
+            color: var(--dark-blue);
+            font-size: 24px;
+            font-weight: 700;
+            padding: 15.5px 15.69px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-audit:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        /* ===== FORM SECTION ===== */
+        .form-section {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            margin: -60px 24px 60px;
+            overflow: hidden;
+            box-shadow: 0px 20px 25px -5px rgba(0,0,0,0.1), 0px 8px 10px -6px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .form-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 518px;
+        }
+
+        .form-left {
+            background: var(--dark-blue);
+            color: white;
+            padding: 111px 64px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-left h2 {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 32px;
+            max-width: 422px;
+        }
+
+        .form-left-subtitle {
+            font-size: 18px;
+            color: #adc8f3;
+            line-height: 1.6;
+            max-width: 434px;
+            margin-bottom: 24px;
+        }
+
+        .form-perks {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .perk {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .perk-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .perk-icon img {
+            width: 18px;
+            height: 18px;
+        }
+
+        .perk-text {
+            font-size: 16px;
+            color: white;
+        }
+
+        .form-right {
+            padding: 64px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--dark-blue);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 17px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            color: #191c1e;
+            background: white;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input::placeholder {
+            color: var(--input-placeholder);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(0, 157, 90, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--primary-green);
+            color: white;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0px 4px 6px -1px rgba(0,0,0,0.1), 0px 2px 4px -2px rgba(0,0,0,0.1);
+        }
+
+        .btn-submit:hover {
+            background: #008249;
+            transform: translateY(-2px);
+            box-shadow: 0px 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .btn-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ===== FAQ SECTION ===== */
+        .faq {
+            background: white;
+            padding: 79px 24px 80px;
+        }
+
+        .faq-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 48px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 17px;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px 0;
+        }
+
+        .faq-question h3 {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--dark-blue);
+            flex: 1;
+        }
+
+        .faq-toggle {
+            width: 12px;
+            height: 7px;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: var(--light-gray);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 80px 24px;
+                margin-top: 0;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card.col-8, .card.col-4, .card.col-12 {
+                grid-column: span 1;
+            }
+
+            .card.col-12 {
+                flex-direction: column;
+            }
+
+            .stats-row {
+                gap: 30px;
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .form-left, .form-right {
+                padding: 40px 24px;
+            }
+
+            .form-left h2 {
+                font-size: 28px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* ===== FORM FEEDBACK ===== */
+        .form-message {
+            display: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            animation: slideDown 0.3s ease;
+        }
+
+        .form-message.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .form-message.error {
+            display: block;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <svg viewBox="0 0 15 9" fill="currentColor">
+                        <path d="M13.5 1.5L5.5 7.5L1.5 3.5" stroke="currentColor" stroke-width="2" fill="none"/>
+                    </svg>
+                    <span class="hero-badge-text">Trusted by 500+ LinkedIn Creators</span>
+                </div>
+                <h1>Turn Your LinkedIn From Invisible to Influential</h1>
+                <p class="hero-subtitle">Build authority, generate high-intent leads, and scale your personal brand with our data-driven growth framework designed for professionals.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">Get Your Profile Audit</button>
+                    <button class="btn btn-secondary">Start Growing Today</button>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="hero-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=600&fit=crop" alt="LinkedIn Profile">
+                    <div class="hero-image-footer">
+                        <div class="user-avatar"></div>
+                        <div class="user-info-skeleton">
+                            <div class="skeleton skeleton-line1"></div>
+                            <div class="skeleton skeleton-line2"></div>
+                        </div>
+                        <div class="engagement-badge">+248% Engagement</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS SECTION -->
+    <section class="achievements">
+        <div class="achievements-container">
+            <div class="section-header">
+                <h2>Real Growth. Real Results.</h2>
+                <p>We don't just chase vanity metrics. We focus on the KPIs that drive actual business value.</p>
+            </div>
+
+            <div class="bento-grid">
+                <div class="card col-8">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 2C7.37 2 2 7.37 2 14s5.37 12 12 12 12-5.37 12-12S20.63 2 14 2zm0 22c-5.52 0-10-4.48-10-10S8.48 4 14 4s10 4.48 10 10-4.48 10-10 10z" fill="#009d5a"/>
+                        </svg>
+                    </div>
+                    <h3>Unshakeable Authority</h3>
+                    <p>Position yourself as the leading voice in your industry. Our strategic content framework ensures you're the first person prospects think of when they need a solution.</p>
+                </div>
+
+                <div class="card col-4">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 30 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15 2C8.37 2 3 7.37 3 14s5.37 12 12 12 12-5.37 12-12S21.63 2 15 2z" fill="#006398"/>
+                        </svg>
+                    </div>
+                    <h3>Inbound Leads</h3>
+                    <p>Convert impressions into conversations and conversations into contracts.</p>
+                </div>
+
+                <div class="card col-4">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12.5" cy="12.5" r="10" fill="#009d5a"/>
+                        </svg>
+                    </div>
+                    <h3>Exponential Reach</h3>
+                    <p>Tap into the LinkedIn algorithm to scale your presence far beyond your current connections.</p>
+                </div>
+
+                <div class="card col-8">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 25 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12.5 0L2 7v10h21V7l-10.5-7z" fill="#024"/>
+                        </svg>
+                    </div>
+                    <h3>Personal Brand Integrity</h3>
+                    <p>We maintain your unique voice while applying high-performance optimization techniques. Your brand, only better, sharper, and more influential.</p>
+                </div>
+
+                <div class="card col-12">
+                    <div class="card-content">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 25 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0z" fill="#024"/>
+                            </svg>
+                        </div>
+                        <h3>Data-Driven Precision</h3>
+                        <p>Every post, every connection, and every profile tweak is backed by rigorous data analysis and A/B testing for maximum impact.</p>
+                    </div>
+                    <div class="stats-row">
+                        <div class="stat">
+                            <div class="stat-number green">10M+</div>
+                            <div class="stat-label">Impressions</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number blue">50k+</div>
+                            <div class="stat-label">Leads</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials">
+        <div class="testimonials-container">
+            <div class="section-header">
+                <h2>Trusted by Industry Leaders</h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                    </div>
+                    <p class="quote">"The ROI was immediate. My inbox is consistently full of qualified prospects since we started."</p>
+                    <p class="author-name">David Chen</p>
+                    <p class="author-role">SaaS Founder</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                    </div>
+                    <p class="quote">"My reach expanded from local to global within three months. Incredible strategy execution."</p>
+                    <p class="author-name">Sarah Williams</p>
+                    <p class="author-role">Marketing Director</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                    </div>
+                    <p class="quote">"GrowthSync didn't just grow my numbers; they grew my authority. I'm now invited to speak at major events."</p>
+                    <p class="author-name">Arjun Mehta</p>
+                    <p class="author-role">Consultant</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                    </div>
+                    <p class="quote">"Finally, a service that understands the nuances of executive branding. Highly recommended."</p>
+                    <p class="author-name">Elena Rodriguez</p>
+                    <p class="author-role">Venture Partner</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AUDIT OFFER SECTION -->
+    <section class="audit-offer">
+        <div class="audit-container">
+            <div class="audit-header">
+                <h2>Limited Time Offer</h2>
+            </div>
+            <div class="offer-box">
+                <p class="offer-subtitle">Get a Complete LinkedIn Audit for Just</p>
+                <div class="offer-price">₹1</div>
+                <div class="offer-benefits">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div class="benefit-text">Headline & Bio Optimization Strategy</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div class="benefit-text">Content Performance Analysis</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div class="benefit-text">Lead Generation Potential Score</div>
+                    </div>
+                </div>
+                <a href="https://payments.cashfree.com/forms/getaudit" class="btn-audit" target="_blank">Claim My Audit Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEAD FORM SECTION -->
+    <section class="form-section" id="form-section">
+        <div class="form-container">
+            <div class="form-left">
+                <h2>Let's Build Your LinkedIn Presence Together</h2>
+                <p class="form-left-subtitle">Ready to take the next step? Fill out the form and our growth strategists will reach out within 24 hours.</p>
+                <div class="form-perks">
+                    <div class="perk">
+                        <div class="perk-icon">
+                            <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 0C4.03 0 0 4.03 0 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9z" fill="white"/>
+                            </svg>
+                        </div>
+                        <p class="perk-text">Personalized Strategy Call</p>
+                    </div>
+                    <div class="perk">
+                        <div class="perk-icon">
+                            <svg viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 0C4.48 0 0 3.58 0 8s4.48 8 10 8 10-3.58 10-8-4.48-8-10-8z" fill="white"/>
+                            </svg>
+                        </div>
+                        <p class="perk-text">Custom Growth Roadmap</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-right">
+                <form id="leadForm">
+                    <div class="form-message" id="formMessage"></div>
+
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="name" class="form-input" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Professional Email</label>
+                        <input type="email" id="email" class="form-input" placeholder="john@company.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="+1 (555) 000-0000" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn">Get Started</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq">
+        <div class="faq-container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How soon can I expect to see results?</h3>
+                        <svg class="faq-toggle" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">Initial engagement lifts are often seen within the first 14 days, with significant authority building occurring between months 3 and 6.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do I need to give you my login details?</h3>
+                        <svg class="faq-toggle" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">No, we don't require your login credentials. We work with publicly available data and your account details remain secure.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Will my account get restricted by LinkedIn?</h3>
+                        <svg class="faq-toggle" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">Not at all. Our strategies fully comply with LinkedIn's terms of service and best practices.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do you create the content or do I?</h3>
+                        <svg class="faq-toggle" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">We provide a strategic framework and content recommendations, but you maintain control. It's a collaborative process designed to preserve your authentic voice.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Is this service suitable for freelancers?</h3>
+                        <svg class="faq-toggle" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">Absolutely. Freelancers and solopreneurs benefit tremendously from strong personal branding on LinkedIn.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What is included in the profile audit?</h3>
+                        <svg class="faq-toggle" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">The audit includes headline optimization, bio refinement, content strategy analysis, and a detailed lead generation potential score specific to your industry.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // AppScript deployment URL
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyF9UFQ3J-b0oLUHS9gPUky1EljbBHHaW6lreBhp0Mm2iqvWru2cwV4o5DZLmzZqOWQ/exec';
+
+        // Form submission
+        document.getElementById('leadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const submitBtn = document.getElementById('submitBtn');
+            const messageEl = document.getElementById('formMessage');
+
+            // Validation
+            if (!name || !email || !phone) {
+                showMessage('Please fill in all fields', 'error');
+                return;
+            }
+
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            try {
+                // Build URL with query parameters
+                const url = SCRIPT_URL + '?' + new URLSearchParams({
+                    name: name,
+                    email: email,
+                    phone: phone
+                });
+
+                // Fetch with GET and no-cors
+                await fetch(url, {
+                    method: 'GET',
+                    mode: 'no-cors'
+                });
+
+                // Always show success since we can't check response with no-cors
+                showSuccess();
+                document.getElementById('leadForm').reset();
+
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('There was an error. Please try again.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Get Started';
+            }
+        });
+
+        function showMessage(message, type) {
+            const messageEl = document.getElementById('formMessage');
+            messageEl.textContent = message;
+            messageEl.className = 'form-message ' + type;
+            setTimeout(() => {
+                messageEl.className = 'form-message';
+            }, 5000);
+        }
+
+        function showSuccess() {
+            showMessage('✓ Thank you! Our growth strategist will contact you within 24 hours.', 'success');
+            // Scroll to form
+            document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+
+        // Smooth scroll for buttons
+        document.querySelectorAll('button[class*="btn"]').forEach(btn => {
+            if (btn.textContent.includes('Audit')) {
+                return; // Skip payment button
+            }
+            btn.addEventListener('click', (e) => {
+                if (e.target.textContent.includes('Profile Audit')) {
+                    document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
